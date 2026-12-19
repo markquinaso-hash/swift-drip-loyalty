@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202020">
+  <title>Swift Drip Digital Loyalty</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/customer.js"></script>
+</head>
+<body>
+  <main class="shell narrow">
+    <header class="brand-row">
+      <div><div class="brand">SWIFT DRIP</div><div class="tagline">BOLD COFFEE, STRONG CONNECTIONS.</div></div>
+      <span class="pill">DIGITAL LOYALTY</span>
+    </header>
+    <section class="panel dark-panel">
+      <p class="eyebrow">YOUR COFFEE JOURNEY</p>
+      <h1>Your loyalty card.</h1>
+      <p class="muted-light">No account. No registration. Just good coffee and rewards.</p>
+      <div id="stamp-grid" class="stamp-grid" aria-label="Your stamps"></div>
+      <div class="progress-row"><strong id="stamp-count">Loading…</strong><span id="stamp-message">Checking your card</span></div>
+      <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+      <div id="reward-note" class="reward-note">Collect 10 stamps to earn one free medium drink.</div>
+    </section>
+    <section class="panel card-panel">
+      <div class="section-head"><h2>Your personal QR code</h2><span class="pill light">STAFF SCANS THIS</span></div>
+      <p class="muted">Show this QR code to a Swift Drip barista after a qualifying purchase. Staff will verify your purchase and add your stamp.</p>
+      <div id="customer-qr" class="qr-box"><span class="muted">Preparing your QR code…</span></div>
+      <div class="customer-id">CUSTOMER ID <strong id="customer-id">—</strong></div>
+      <button id="save-link" class="button secondary full" type="button">Copy my card link</button>
+      <p class="tiny muted">Keep this link private. It is your anonymous card key. If you lose it, the card may not be recoverable.</p>
+    </section>
+    <footer><a href="staff.html">Staff portal</a><span>•</span><a href="owner.html">Owner dashboard</a></footer>
+    <div id="status" class="status" role="status"></div>
+  </main>
+</body>
+</html>

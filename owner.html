@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202020">
+  <title>Owner Dashboard | Swift Drip</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/owner.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand-row"><div><div class="brand">SWIFT DRIP</div><div class="tagline">OWNER DASHBOARD</div></div><a class="text-link" href="index.html">Customer card</a></header>
+    <section id="owner-login" class="panel">
+      <p class="eyebrow">MANAGEMENT ACCESS</p><h1>Owner sign in</h1>
+      <form id="owner-login-form" class="stack">
+        <label>Email<input id="owner-email" type="email" required></label>
+        <label>Password<input id="owner-password" type="password" required></label>
+        <button class="button full" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="section-head"><div><p class="eyebrow">LOYALTY PERFORMANCE</p><h1>Overview</h1></div><button id="owner-logout" class="button small secondary">Sign out</button></div>
+      <div class="stats-grid">
+        <div class="panel stat"><span class="muted">Customers</span><strong id="customers-total">—</strong></div>
+        <div class="panel stat"><span class="muted">Stamps issued</span><strong id="stamps-total">—</strong></div>
+        <div class="panel stat"><span class="muted">Rewards redeemed</span><strong id="rewards-total">—</strong></div>
+        <div class="panel stat"><span class="muted">Branches</span><strong id="branches-total">—</strong></div>
+      </div>
+      <section class="panel"><div class="section-head"><h2>Recent loyalty activity</h2><button id="refresh" class="button small secondary">Refresh</button></div><div id="activity" class="activity-list">Loading activity…</div></section>
+      <p class="tiny muted">Dashboard data is restricted to authorized owner accounts. Figures update from the shared database.</p>
+    </section>
+    <div id="owner-status" class="status" role="status"></div>
+  </main>
+</body>
+</html>

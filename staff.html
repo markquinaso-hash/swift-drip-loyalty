@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202020">
+  <title>Staff Portal | Swift Drip</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/staff.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand-row"><div><div class="brand">SWIFT DRIP</div><div class="tagline">STAFF PORTAL</div></div><a class="text-link" href="index.html">Customer card</a></header>
+    <section id="login-panel" class="panel">
+      <p class="eyebrow">AUTHORIZED PERSONNEL</p><h1>Staff sign in</h1>
+      <p class="muted">Use your Swift Drip staff account. Customer accounts are not required.</p>
+      <form id="login-form" class="stack">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button full" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section id="staff-panel" class="hidden">
+      <div class="panel">
+        <div class="section-head"><div><p class="eyebrow">BARISTA WORKSPACE</p><h1>Scan a customer card</h1></div><button id="logout" class="button small secondary">Sign out</button></div>
+        <p class="muted">Scan the customer's personal QR code, then enter the receipt or order reference before issuing a stamp.</p>
+        <div id="reader" class="scanner"></div>
+        <div class="row-actions"><button id="start-scan" class="button">Start camera scanner</button><button id="stop-scan" class="button secondary" disabled>Stop scanner</button></div>
+        <div id="scan-status" class="status" role="status"></div>
+      </div>
+      <div id="customer-result" class="panel hidden">
+        <p class="eyebrow">CUSTOMER FOUND</p>
+        <div class="result-line"><span class="muted">Customer ID</span><strong id="result-id">—</strong></div>
+        <div class="result-line"><span class="muted">Current stamps</span><strong id="result-stamps">—</strong></div>
+        <label>Receipt / order reference<input id="receipt-ref" maxlength="80" placeholder="e.g. RIV-2026-00125" required></label>
+        <button id="issue-stamp" class="button full">Verify purchase & add 1 stamp</button>
+        <button id="redeem-reward" class="button secondary full hidden">Redeem free medium drink</button>
+        <p class="tiny muted">Use a unique receipt/order reference for each qualifying purchase or redemption. Duplicate references at the same branch are rejected.</p>
+      </div>
+    </section>
+    <footer><a href="index.html">Customer card</a><span>•</span><a href="owner.html">Owner dashboard</a></footer>
+    <div id="global-status" class="status" role="status"></div>
+  </main>
+</body>
+</html>
