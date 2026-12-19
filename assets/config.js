@@ -2,6 +2,6 @@
 // These are public client settings, NOT service-role credentials.
 // Never put a Supabase service_role key in browser code.
 window.SWIFT_DRIP_CONFIG = {
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_KEY"
+  supabaseUrl: "https://acoagnxczqrxczzwayrg.supabase.co",
+  supabaseAnonKey: "sb_publishable_2JpBFcUg7tdfV3FkBlY47w_u-Lymf0P"
 };
