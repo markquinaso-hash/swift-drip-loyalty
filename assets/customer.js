@@ -3,13 +3,19 @@
  const say=m=>$('status').textContent=m;
  let token,url,loading=false,last;
  $('save-link').disabled=true;
+ $('reward-note').textContent='Checking rewards…';
+ $('reward-note').insertAdjacentHTML('beforebegin',`
+ <section aria-label="Free medium drinks" aria-live="polite" style="display:grid;grid-template-columns:1fr 1fr;background:#343331;border:1px solid #504b43;border-radius:14px;padding:13px 0;margin-top:18px;text-align:center;font-size:12px;color:#eee9df;font-variant-numeric:tabular-nums">
+ <div><strong id="ready-count" style="display:block;color:#f0c68c;font-size:27px">—</strong>Drinks available</div>
+ <div style="border-left:1px solid #5a564f"><strong id="used-count" style="display:block;color:white;font-size:27px">—</strong>Drinks redeemed</div>
+ </section>`);
  async function fetchCard(){
  if(loading)return;loading=true;
  try{
  const db=client;
  const {data,error}=token?await db.rpc('get_loyalty_card',{p_token:token}):await db.rpc('create_loyalty_card');
  if(error)throw error;
- const card=token?data:data.card;
+ const card=token?data:{...data.card,drinks_redeemed:0};
  if(!token)token=data.card_token;
  if(!url){
  url=location.origin+location.pathname+'#'+token;
@@ -21,13 +27,17 @@
  new QRCode($('customer-qr'),{text:url,width:210,height:210,correctLevel:QRCode.CorrectLevel.M});
  }
  const n=Number(card.stamp_count),t=Number(card.stamps_required),r=Math.floor(n/t),p=n%t;
- if(last!==n){
+ const used=card.drinks_redeemed;
+ const state=[n,t,used].join('/');
+ if(last!==state){
+ $('ready-count').textContent=String(r);
+ $('used-count').textContent=used==null?'—':String(used);
  $('stamp-grid').innerHTML=Array.from({length:t},(_,i)=>i<p?'<div class="stamp earned">☕</div>':'<div class="stamp">·</div>').join('');
- $('stamp-count').textContent=n+' stamps';
+ $('stamp-count').textContent=n+(n===1?' stamp':' stamps');
  $('stamp-message').textContent=p+' / '+t+' toward next drink';
  $('progress').style.width=p/t*100+'%';
- $('reward-note').textContent=r?r+' free medium drink'+(r===1?'':'s')+' available · '+(t-p)+' stamps to the next reward.':'Collect '+t+' stamps for one free medium drink.';
- last=n;
+ $('reward-note').textContent=(r?'Show your QR code to claim a free medium drink. ':'')+(t-p)+(t-p===1?' more stamp':' more stamps')+' until your next free medium drink.';
+ last=state;
  }
  if($('status').classList.contains('error'))say('Balance updated.');
  $('status').classList.remove('error')
