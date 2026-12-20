@@ -4,12 +4,14 @@ const say=(msg,bad=false)=>{const el=$('global-status');el.textContent=msg;el.cl
 if(!window.supabase||!cfg)return say('Check Supabase and config.js.',true);
 const db=supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 const result=$('customer-result'), start=$('start-scan'), stop=$('stop-scan');
+const help=$('reader').previousElementSibling;
+if(help?.tagName==='P')help.textContent='Scan the customer card and verify the transaction. You can leave the receipt blank.';
 let scanner, profile, card, token, busy=false;
 result.innerHTML=`<p class="eyebrow">CUSTOMER CARD</p><h2 id="code"></h2><p id="summary"></p>
 <label>Transaction<select id="mode" style="padding:13px;font-size:16px;border-radius:9px"><option value="add">Add stamps</option></select></label>
 <div id="amount"><label>Quantity (1–10)<input id="qty" type="number" min="1" max="10" step="1" inputmode="numeric" value="1"></label>
 <div class="row-actions" id="quick"></div></div>
-<label>Receipt or unique adjustment reference<input id="ref" maxlength="80" placeholder="Use a new reference for each action"></label>
+<label>Receipt or reference (optional)<input id="ref" maxlength="80" placeholder="Blank = automatic, or enter 3–80 characters"></label>
 <label id="reasonBox" hidden>Reason for removal<input id="why" maxlength="200" placeholder="Example: Duplicate drink on order 125"></label>
 <p id="preview" aria-live="polite"></p><button id="save" class="button full">Review</button>`;
 const mode=$('mode'),qty=$('qty'),save=$('save');
@@ -39,7 +41,8 @@ $('login-form').onsubmit=e=>{e.preventDefault();run(async()=>{
 async function closeCamera(){const s=scanner;if(!s)return;if(s.isScanning)await s.stop();scanner=null;s.clear()}
 $('logout').onclick=()=>run(async()=>{await closeCamera();await read(db.auth.signOut());location.reload()});
 stop.onclick=()=>run(closeCamera);
-function reset(){card=null;token=null;show(result,false);$('ref').value=$('why').value='';qty.value=1;mode.value='add'}
+let automaticRef;
+function reset(){automaticRef=null;card=null;token=null;show(result,false);$('ref').value=$('why').value='';qty.value=1;mode.value='add'}
 start.onclick=()=>run(async()=>{
  reset();const s=scanner=new Html5Qrcode('reader');
  try{await s.start({facingMode:'environment'},{fps:10},value=>{
@@ -66,18 +69,19 @@ function preview(){
  $('preview').textContent=!valid?'Choose 1–10 stamps.':next<0?'Insufficient stamps.':'After transaction · '+balance(next);
  save.textContent=redeem?'Redeem one medium drink':(remove?'Remove ':'Add ')+(valid?Math.abs(d):'')+' stamp(s)';
  save.style.background=remove?'#952f25':'';
- save.disabled=busy||!valid||next<0||$('ref').value.trim().length<3||(remove&&$('why').value.trim().length<3)
+ save.disabled=busy||!valid||next<0||($('ref').value.trim().length>0&&$('ref').value.trim().length<3)||(remove&&$('why').value.trim().length<3)
 }
 for(const n of [1,2,3,4,5,10]){
  const b=document.createElement('button');b.className='button secondary';b.textContent=n;b.onclick=()=>{qty.value=n;preview()};$('quick').append(b)
 }
 result.oninput=preview;mode.onchange=preview;
 save.onclick=()=>run(async()=>{
- const d=delta(),ref=$('ref').value.trim(),redeem=mode.value==='redeem';
- if(!confirm(card.customer_code+' · '+save.textContent+'?\n'+card.stamp_count+' → '+(card.stamp_count+d)+' stamps\nReference '+ref))return;
+ const entered=$('ref').value.trim();
+ const d=delta(),ref=entered||(automaticRef ||= 'AUTO-'+crypto.randomUUID()),redeem=mode.value==='redeem';
+ if(!confirm(card.customer_code+' · '+save.textContent+'?\n'+card.stamp_count+' → '+(card.stamp_count+d)+' stamps\nReference '+(entered||'automatic')))return;
  const args={p_token:token,p_receipt_reference:ref};
  const data=await read(redeem?db.rpc('staff_redeem_reward',args):db.rpc('staff_adjust_stamps',{...args,p_delta:d,p_reason:$('why').value.trim(),p_expected:card.stamp_count}));
- say('Recorded '+(d>0?'+':'')+d+' · '+balance(data.stamp_count));reset()
+ say('Recorded '+(d>0?'+':'')+d+' · '+balance(data.stamp_count)+' · '+ref);reset()
 });
 run(session)
 })();
