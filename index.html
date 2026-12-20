@@ -1,41 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#202020">
-  <title>Swift Drip Digital Loyalty</title>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script defer src="assets/config.js"></script>
-  <script defer src="assets/customer.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202020">
+<title>Swift Drip Digital Loyalty</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.brand-row img{width:min(47%,185px);height:auto}
+.reward-terms{margin:14px 4px 0;padding:1px 0 1px 13px;border-left:3px solid #bb8748;font-size:13px;line-height:1.55;color:#53483c}
+.reward-terms strong{color:#30281f}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script defer src="assets/config.js"></script>
+<script defer src="assets/customer.js"></script>
 </head>
 <body>
-  <main class="shell narrow">
-    <header class="brand-row">
-      <div><div class="brand">SWIFT DRIP</div><div class="tagline">YOUR DAILY DOSE OF GOOD COFFEE</div></div>
-      <span class="pill">DIGITAL LOYALTY</span>
-    </header>
-    <section class="panel dark-panel">
-      <p class="eyebrow">YOUR COFFEE JOURNEY</p>
-      <h1>Your loyalty card.</h1>
-      <p class="muted-light">No account. No registration. Just good coffee and rewards.</p>
-      <div id="stamp-grid" class="stamp-grid" aria-label="Your stamps"></div>
-      <div class="progress-row"><strong id="stamp-count">Loading…</strong><span id="stamp-message">Checking your card</span></div>
-      <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
-      <div id="reward-note" class="reward-note">Collect 9 stamps to earn one free medium drink.</div>
-    </section>
-    <section class="panel card-panel">
-      <div class="section-head"><h2>Your personal QR code</h2><span class="pill light">STAFF SCANS THIS</span></div>
-      <p class="muted">Show this QR code to a Swift Drip barista after a qualifying purchase. Staff will verify your purchase and add your stamp.</p>
-      <div id="customer-qr" class="qr-box"><span class="muted">Preparing your QR code…</span></div>
-      <div class="customer-id">CUSTOMER ID <strong id="customer-id">—</strong></div>
-      <button id="save-link" class="button secondary full" type="button">Copy my card link</button>
-      <p class="tiny muted">Keep this link private. It is your anonymous card key. If you lose it, the card may not be recoverable.</p>
-    </section>
-    <footer><a href="staff.html">Staff Portal</a><span>•</span><a href="owner.html">Owner Dashboard</a></footer>
-    <div id="status" class="status" role="status"></div>
-  </main>
+<main class="shell narrow">
+<header class="brand-row">
+<img src="assets/swift-drip.webp" width="2048" height="643" alt="Swift Drip">
+<span class="pill">DIGITAL LOYALTY</span>
+</header>
+<section class="panel dark-panel">
+<p class="eyebrow">YOUR COFFEE JOURNEY</p>
+<h1>Your loyalty card.</h1>
+<p class="muted-light">No account. No registration. Just good coffee and rewards.</p>
+<div id="stamp-grid" class="stamp-grid" aria-label="Your stamps"></div>
+<div class="progress-row"><strong id="stamp-count">Loading…</strong><span id="stamp-message">Checking your card</span></div>
+<div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+<div id="reward-note" class="reward-note">Checking rewards…</div>
+</section>
+<p class="reward-terms"><strong>Choose any medium-sized drink as your free reward.</strong> The Frappe Series, Seasalt Series, Egg Series, Biscoff, Nutella and Dark Chocolate are excluded.</p>
+<section class="panel card-panel">
+<div class="section-head"><h2>Your personal QR code</h2><span class="pill light">STAFF SCANS THIS</span></div>
+<p class="muted">Show this QR code to a Swift Drip barista after a qualifying purchase.</p>
+<div id="customer-qr" class="qr-box"><span class="muted">Preparing your QR code…</span></div>
+<div class="customer-id">CUSTOMER ID <strong id="customer-id">—</strong></div>
+<button id="save-link" class="button secondary full" type="button">Copy my card link</button>
+<p class="tiny muted">Keep this link private. It is your anonymous card key. If you lose it, the card may not be recoverable.</p>
+</section>
+<footer><a href="staff.html">Staff portal</a><span>•</span><a href="owner.html">Owner dashboard</a></footer>
+<div id="status" class="status" role="status"></div>
+</main>
 </body>
 </html>
