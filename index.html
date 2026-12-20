@@ -7,41 +7,18 @@
 <title>Swift Drip Digital Loyalty</title>
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-.brand-row img {
-  width: 120px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.brand-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-}
-
-.brand-mantra {
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  color: #53483c;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.reward-terms {
-  margin: 14px 4px 0;
-  padding: 1px 0 1px 13px;
-  border-left: 3px solid #bb8748;
-  font-size: 13px;
-  line-height: 1.55;
-  color: #53483c;
-}
-
-.reward-terms strong {
-  color: #30281f;
-}
+.brand-row img{display:block;width:120px;max-width:100%;height:auto}
+.brand-block{min-width:0}
+.brand-mantra{font-size:8px;font-weight:600;letter-spacing:.8px;color:#53483c;margin:5px 0 0}
+.follow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.follow a{flex-direction:column;justify-content:center;flex:1;padding:10px 2px!important;border-radius:14px!important;font-size:12px!important}
+.menu-link{display:flex;align-items:center;gap:8px;background:#28241f;color:#fff3df;border-radius:25px;padding:0 17px;min-height:46px;font-size:14px;font-weight:bold}
+.menu-link:hover{background:#584332}
+.follow a{display:inline-flex;align-items:center;gap:9px;padding:0 16px;min-height:46px;border-radius:24px;border:1px solid #cbbda9;color:#493626;font-size:13px;font-weight:700}
+.follow a:hover{background:#e9e2d7}
+.follow a:focus-visible{outline:3px solid #805b31;outline-offset:3px}
+.reward-terms{margin:14px 4px 0;padding:1px 0 1px 13px;border-left:3px solid #bb8748;font-size:13px;line-height:1.55;color:#53483c}
+.reward-terms strong{color:#30281f}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -51,14 +28,8 @@
 <body>
 <main class="shell narrow">
 <header class="brand-row">
-  <div class="brand-block">
-    <img src="assets/swift-drip.webp" alt="Swift Drip">
-    <p class="brand-mantra">
-      YOUR DAILY DOSE OF GOOD COFFEE
-    </p>
-  </div>
-
-  <span class="pill">DIGITAL LOYALTY</span>
+<div class="brand-block"><img src="assets/swift-drip.webp" width="2048" height="643" alt="Swift Drip"><p class="brand-mantra">YOUR DAILY DOSE OF GOOD COFFEE</p></div>
+<a class="menu-link" href="menu.html" target="_blank" rel="noopener noreferrer" aria-label="View menu in a new tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eac189" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9h4m6 0h4M5 13h4m6 0h4"/></svg>Menu</a>
 </header>
 <section class="panel dark-panel">
 <p class="eyebrow">YOUR COFFEE JOURNEY</p>
@@ -78,7 +49,16 @@
 <button id="save-link" class="button secondary full" type="button">Copy my card link</button>
 <p class="tiny muted">Keep this link private. It is your anonymous card key. If you lose it, the card may not be recoverable.</p>
 </section>
+
 <div id="status" class="status" role="status"></div>
+<div class="follow">
+<a href="https://www.facebook.com/swiftdrip.espresso/" target="_blank" rel="noopener noreferrer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-7H7.9V12h2.54V9.8c0-2.51 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.64.77-1.64 1.56V12h2.78l-.44 2.88h-2.34v7A10 10 0 0 0 22 12Z"/></svg>
+Facebook</a>
+<a href="https://www.instagram.com/swiftdrip.espresso/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".6"/></svg>Instagram</a>
+<a href="mailto:swiftdripbusiness@gmail.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email
+</a>
+</div>
 </main>
 </body>
 </html>
