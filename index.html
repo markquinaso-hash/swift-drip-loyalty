@@ -7,9 +7,41 @@
 <title>Swift Drip Digital Loyalty</title>
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-.brand-row img{width:min(47%,185px);height:auto}
-.reward-terms{margin:14px 4px 0;padding:1px 0 1px 13px;border-left:3px solid #bb8748;font-size:13px;line-height:1.55;color:#53483c}
-.reward-terms strong{color:#30281f}
+.brand-row img {
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.brand-mantra {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #53483c;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.reward-terms {
+  margin: 14px 4px 0;
+  padding: 1px 0 1px 13px;
+  border-left: 3px solid #bb8748;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #53483c;
+}
+
+.reward-terms strong {
+  color: #30281f;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -19,8 +51,14 @@
 <body>
 <main class="shell narrow">
 <header class="brand-row">
-<img src="assets/swift-drip.webp" width="2048" height="643" alt="Swift Drip">
-<span class="pill">DIGITAL LOYALTY</span>
+  <div class="brand-block">
+    <img src="assets/swift-drip.webp" alt="Swift Drip">
+    <p class="brand-mantra">
+      YOUR DAILY DOSE OF GOOD COFFEE
+    </p>
+  </div>
+
+  <span class="pill">DIGITAL LOYALTY</span>
 </header>
 <section class="panel dark-panel">
 <p class="eyebrow">YOUR COFFEE JOURNEY</p>
