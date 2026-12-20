@@ -24,8 +24,14 @@
  $('customer-id').textContent=card.customer_code;
  $('save-link').disabled=false;
  $('customer-qr').replaceChildren();
- new QRCode($('customer-qr'),{text:url,width:210,height:210,correctLevel:QRCode.CorrectLevel.M});
- }
+new QRCode($('customer-qr'), {
+  text: url,
+  width: 260,
+  height: 260,
+  colorDark: "#000000",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.M
+});
  const n=Number(card.stamp_count),t=Number(card.stamps_required),r=Math.floor(n/t),p=n%t;
  const used=card.drinks_redeemed;
  const state=[n,t,used].join('/');
