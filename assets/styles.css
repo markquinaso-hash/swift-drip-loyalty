@@ -65,6 +65,7 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
+  padding: 5% 0 0 0;
 }
 
 .brand-mantra {
